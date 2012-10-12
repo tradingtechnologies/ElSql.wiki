@@ -4,3 +4,7 @@ Database differences
 --------------------
 
 The database, and its differences, is encapsulated in the `ElSqlConfig` class.
+
+Each instance has a name, such as `Postgres`, `HSQL`, or `MySql`. It also has methods that provide the rest of ElSql the ability to manage differences in the `LIKE` syntax and how to do paging.
+
+If a piece of SQL that must be generated is even more different, then the `.elsql` file can be supplemented with a database specific one. If the main filename is `FooBar.elsql`, then the override file for a database with the name `SuperDB` would be `FooBar-SuperDB.elsql`. With this mechanism, the differences between databases can be limited and managed.
