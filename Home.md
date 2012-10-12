@@ -1,5 +1,5 @@
 ElSql allows SQL to be externalized from Java applications.
 
-* [User guide](User-guide)
-* [Database differences](Configuration)
-* [Example](Example)
+* [User guide](wiki/User-guide)
+* [Database differences](wiki/Configuration)
+* [Example](wiki/Example)
