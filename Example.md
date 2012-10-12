@@ -9,3 +9,7 @@ This example looks at the insertion of a document into two tables in the databas
 The named blocks being used are "Insert" and "InsertDate". The basic SQL in those blocks should be simple enough to understand as there are no special embedded tags.
 
 The source code sets up the `SqlParameterSource` and then calls `getElSqlBundle().getSql("Insert", docArgs);` to obtain the named block of SQL. This is then simply used as SQL to pass to Spring's `JdbcTemplate`.
+
+---
+
+[Home](Home)
