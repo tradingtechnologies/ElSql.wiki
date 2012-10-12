@@ -95,3 +95,7 @@ The names "paging_offset" and "paging_fetch" are used if the variables are not s
 
 `@FETCH(fetchVariable)`<br />
 The fetch tag adds the SQL FETCH clause. It works as per the offset-fetch tag.
+
+---
+
+[Home](Home)
