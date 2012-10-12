@@ -1,2 +1,0 @@
-## Database differences configuration
-
