@@ -18,5 +18,5 @@ Support for a selection of databases is provided and more can be added by subcla
 * SqlServer2008 (uses different paging approach)
 * Vertica (as per ANSI)
 
-See the [Source code](https://github.com/OpenGamma/ElSql/blob/master/src/main/java/com/opengamma/elsql/ElSqlConfig.java#L8) for more info.
+See the [source code](https://github.com/OpenGamma/ElSql/blob/master/src/main/java/com/opengamma/elsql/ElSqlConfig.java#L8) for more info.
 
