@@ -20,3 +20,6 @@ Support for a selection of databases is provided and more can be added by subcla
 
 See the [source code](https://github.com/OpenGamma/ElSql/blob/master/src/main/java/com/opengamma/elsql/ElSqlConfig.java#L8) for more info.
 
+---
+
+[Home](Home)
