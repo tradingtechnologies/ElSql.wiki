@@ -17,7 +17,7 @@ Support for a selection of databases is provided and more can be added by subcla
 * MySql (changes FETCH-OFFSET to LIMIT-OFFSET)
 * SqlServer2008 (uses different paging approach)
 * Vertica (as per ANSI)
-* Oracle (untested and unreleased)
+* Oracle (uses different paging approach)
 
 See the [source code](https://github.com/OpenGamma/ElSql/blob/master/src/main/java/com/opengamma/elsql/ElSqlConfig.java#L8) for more info.
 
