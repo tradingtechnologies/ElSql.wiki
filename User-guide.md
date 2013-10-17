@@ -52,7 +52,8 @@ This is the only permitted tag at the top level.
 
 ---
 `@INCLUDE(nameOrVariable)`<br />
-The include tag includes the contents of a named block or a variable (prefixed by colon).
+The include tag includes the contents of a named block.
+If the parameter is a variable (prefixed by colon) then the name of the named block is looked up from the variable.
 The tag may be embedded in the middle of a line.
 
 ```sql
@@ -63,6 +64,18 @@ The tag may be embedded in the middle of a line.
 
  @NAME(Rows)
    name, type, value
+```
+
+---
+`@VALUE(variable)`<br />
+The value tag simply outputs the value of the variable.
+The tag may be embedded in the middle of a line.
+
+```sql
+ @NAME(SearchByName)
+   SELECT surname, forename
+   FROM @VALUE(:table)
+   WHERE name = :name
 ```
 
 ---
