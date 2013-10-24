@@ -183,5 +183,25 @@ The fetch tag adds the SQL FETCH clause. It works as per the offset-fetch tag, s
    @FETCH(20)
 ```
 ---
+`@LOOP(sizeVariable)`<br />
+`@LOOPINDEX`<br />
+`@LOOPJOIN`<br />
+In general, ElSql encourages compelx SQL to be coded in Java. However there can be cases where it can be beneficial to have a simple looping facility in ElSql itself. Bear in mind that it is not advisable to try and push the looping support too far!
+
+The `@LOOP` tag introuces the loop and has a single variable defining the loop size, such as `@LOOP(:size)`. Within the loop, use `@LOOPINDEX` to output a zero-based number matching the index around the loop. At the end of the loop indented block, optionally provide an `@LOOPJOIN` followed by text to join each item in the loop. An example explains it well:
+
+```sql
+ @NAME(Test1)
+   SELECT * FROM foo WHERE
+   @LOOP(:size)
+     (a = :a@LOOPINDEX AND b = :b@LOOPINDEX)
+     @LOOPJOIN OR
+```
+could be used to output:
+
+```sql
+ SELECT * FROM foo WHERE (a = :a0 AND b = :b0) OR (a = :a1 AND b = :b1)
+```
+---
 
 [Home](Home)
