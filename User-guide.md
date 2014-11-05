@@ -23,6 +23,15 @@ and return it to the application that then uses Spring to resolve the variables
 themselves into the  final SQL ready for the database call.
 
 
+Variables
+---------
+A variable consists of a colon followed by the variable name. For example, this is a variable named `foo`.
+
+```sql
+ :foo
+```
+
+
 Tags
 ----
 
@@ -50,6 +59,15 @@ This is the only permitted tag at the top level.
    WHERE name = :name
 ```
 
+When the SQL is queried for "SearchByName", the following is returned:
+
+```sql
+ SELECT * FROM foo WHERE name = :name
+```
+
+Note that the `:name` is not replaced, as it is intended to let Spring do that.
+
+
 ---
 `@INCLUDE(nameOrVariable)`<br />
 The include tag includes the contents of a named block.
@@ -63,7 +81,13 @@ The tag may be embedded in the middle of a line.
    WHERE name = :name
 
  @NAME(Rows)
-   name, type, value
+   name, kind, value
+```
+
+When the SQL is queried for "SearchByName", the following is returned:
+
+```sql
+ SELECT name, kind, value FROM foo WHERE name = :name
 ```
 
 ---
