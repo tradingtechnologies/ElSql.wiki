@@ -59,7 +59,7 @@ This is the only permitted tag at the top level.
    WHERE name = :name
 ```
 
-When the SQL is queried for "SearchByName", the following is returned:
+When the ElSql bundle is queried for "SearchByName", the following is returned:
 
 ```sql
  SELECT * FROM foo WHERE name = :name
@@ -84,7 +84,7 @@ The tag may be embedded in the middle of a line.
    name, kind, value
 ```
 
-When the SQL is queried for "SearchByName", the following is returned:
+When the ElSql bundle is queried for "SearchByName", the following is returned:
 
 ```sql
  SELECT name, kind, value FROM foo WHERE name = :name
@@ -102,6 +102,12 @@ The tag may be embedded in the middle of a line.
    WHERE name = :name
 ```
 
+When the ElSql bundle is queried for "SearchByName" with the `table` variable bound to `mytable`, the following is returned:
+
+```sql
+ SELECT surname, forename FROM mytable WHERE name = :name
+```
+
 ---
 `@WHERE`<br />
 The where tag works together with the and/or tags to build dynamic searches.
@@ -117,9 +123,9 @@ The and/or tag must be on a line by itself.
 
 The expression is evaluated as follows.
 If the variable does not exist, then the result is false.
-Otherwise, if the expression is (:foo) and foo is a boolean, then the result is the boolean value.
-Otherwise, if the expression is (:foo) and foo is not a boolean, then the result is true.
-Otherwise, if the expression is (:foo = bar) then the result is true if the variable equals "bar" ignoring case.
+Otherwise, if the expression is `(:foo)` and `foo` is a boolean, then the result is the boolean value.
+Otherwise, if the expression is `(:foo)` and `foo` is not a boolean, then the result is true.
+Otherwise, if the expression is `(:foo = bar)` then the result is true if the variable equals "bar" ignoring case.
 
 ```sql
  @NAME(Search)
@@ -128,10 +134,29 @@ Otherwise, if the expression is (:foo = bar) then the result is true if the vari
    @WHERE
      @AND(:name)
        name = :name
-     @AND(:type)
-       type = :type
+     @AND(:kind)
+       kind = :kind
 ```
 
+When the ElSql bundle is queried for "Search" with the both the `name` and `kind` variables unbound, the following is returned:
+
+```sql
+ SELECT * FROM foo
+```
+
+When the ElSql bundle is queried for "Search" with the `name` variable bound and `kind` unbound, the following is returned:
+
+```sql
+ SELECT * FROM foo WHERE name = :name
+```
+
+When the ElSql bundle is queried for "Search" with the `name` and `kind` variables bound, the following is returned:
+
+```sql
+ SELECT * FROM foo WHERE name = :name AND kind = :kind
+```
+
+---
 `@IF(expression)`<br />
 This tag performs a simple "if statement", as it might in Java.
 See above for how the expression is evaluated.
