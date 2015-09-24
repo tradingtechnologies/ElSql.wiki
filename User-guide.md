@@ -2,7 +2,8 @@ ElSql is a simple library, deliberately so.
 Many other solutions add far more techniques to support interoperation between Java and the SQL database.
 This solution simply separates the SQL, as an SQL-like DSL, into an external file.
 Basic tools then link back to Java.
-Integration with Spring uses the Spring SqlParameterSource class.
+Variables may be passed in using the `SqlParams` interface.
+Optional integration with Spring uses the Spring is available.
 
 The SQL-like DSL contains tags and SQL.
 In fact it can contain any text outside the tags, as the SQL itself is not validated.
@@ -39,8 +40,7 @@ The tags cover the common awkward cases when building up SQL queries from Java.
 This includes dynamic generation of WHERE clauses, exact or wildcard matching and paging.
 Beyond this, there is little if any support - adding more tags complicates the DSL for everyone.
 
-Variables are passed into the DSL using `SqlParameterSource`.
-In Spring, this is the object that has to be created anyway, so there is typically no coding overhead here.
+Variables are passed into the DSL using either the `SqlParams` interface or Spring's `SqlParameterSource`.
 Variables are always referred to using a colon prefix within the elsql file.
 
 
