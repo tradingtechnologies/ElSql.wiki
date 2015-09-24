@@ -3,7 +3,7 @@ Many other solutions add far more techniques to support interoperation between J
 This solution simply separates the SQL, as an SQL-like DSL, into an external file.
 Basic tools then link back to Java.
 Variables may be passed in using the `SqlParams` interface.
-Optional integration with Spring uses the Spring is available.
+Optional integration with Spring is also available.
 
 The SQL-like DSL contains tags and SQL.
 In fact it can contain any text outside the tags, as the SQL itself is not validated.
