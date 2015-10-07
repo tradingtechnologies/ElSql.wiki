@@ -32,7 +32,7 @@ A variable consists of a colon followed by the variable name. For example, this 
  :foo
 ```
 
-There are two other formats for variables, which should only be used in special cases, such as the [Apache Camel integration](http://camel.apache.org/sql-component.html)
+From v1.2, there are two other formats for variables. These should only be used in special cases, such as the [Apache Camel integration](http://camel.apache.org/sql-component.html).
 
 ```sql
  :{foo}    -- variable name "foo"
@@ -247,7 +247,7 @@ The fetch tag adds the SQL FETCH clause. It works as per the offset-fetch tag, s
 In general, ElSql encourages compelx SQL to be coded in Java. However there can be cases where it can be beneficial to have a simple looping facility in ElSql itself. Bear in mind that it is not advisable to try and push the looping support too far!
 
 The `@LOOP` tag introuces the loop and has a single variable defining the loop size, such as `@LOOP(:size)`.
-The loop variable may also be a literal integer, such as `@LOOP(6)`. Within the loop, use `@LOOPINDEX` to output a zero-based number matching the index around the loop. At the end of the loop indented block, optionally provide an `@LOOPJOIN` followed by text to join each item in the loop. The `@LOOPINDEX2` and `@LOOPINDEX3` tags can be used for nested loops, although we do not recommend this level of complexity in elsql files. An example explains it well:
+The loop variable may also be a literal integer from v1.2, such as `@LOOP(6)`. Within the loop, use `@LOOPINDEX` to output a zero-based number matching the index around the loop. At the end of the loop indented block, optionally provide an `@LOOPJOIN` followed by text to join each item in the loop. The `@LOOPINDEX2` and `@LOOPINDEX3` tags can be used for nested loops, although we do not recommend this level of complexity in elsql files. An example explains it well:
 
 ```sql
  @NAME(Test1)
