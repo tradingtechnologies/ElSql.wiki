@@ -32,6 +32,13 @@ A variable consists of a colon followed by the variable name. For example, this 
  :foo
 ```
 
+There are two other formats for variables, which should only be used in special cases, such as [Apache Camel integration](http://camel.apache.org/sql-component.html)
+
+```sql
+ :{foo}    -- variable name "foo"
+ :${foo}   -- variable name "${foo}", intended for dynamic implementations of SqlParams
+```
+
 
 Tags
 ----
