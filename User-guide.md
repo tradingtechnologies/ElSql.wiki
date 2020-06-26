@@ -32,7 +32,7 @@ A variable consists of a colon followed by the variable name. For example, this 
  :foo
 ```
 
-From v1.2, there are two other formats for variables. These should only be used in special cases, such as the [Apache Camel integration](http://camel.apache.org/sql-component.html).
+From v1.2, there are two other formats for variables. These should only be used in special cases, such as the [Apache Camel integration](https://camel.apache.org/components/latest/elsql-component.html).
 
 ```sql
  :{foo}    -- variable name "foo"
